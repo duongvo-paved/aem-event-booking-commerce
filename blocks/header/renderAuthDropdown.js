@@ -7,6 +7,7 @@ import {
   CUSTOMER_FORGOTPASSWORD_PATH,
   rootLink,
 } from '../../scripts/commerce.js';
+import { createToolIcon, NAV_TOOL_ICONS } from './navToolIcon.js';
 
 function handleLogout(redirections) {
   const shouldRedirect = Object.entries(redirections).some(([currentPath, redirectPath]) => {
@@ -116,7 +117,11 @@ export function renderAuthDropdown(navTools) {
       dropdownWrapper.classList.add('nav-authenticated');
       authDropDownMenuList.style.display = 'block';
       authDropinContainer.style.display = 'none';
-      loginButton.textContent = `Hi, ${getUserNameCookie}`;
+      const greeting = getUserNameCookie ? `Hi, ${getUserNameCookie}` : 'My account';
+      // Icon always visible; greeting + chevron only where labels fit (see header.css)
+      const label = document.createElement('span');
+      label.className = 'nav-tool-label';
+      label.textContent = greeting;
       const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       chevron.setAttribute('viewBox', '0 0 24 24');
       chevron.setAttribute('aria-hidden', 'true');
@@ -124,22 +129,14 @@ export function renderAuthDropdown(navTools) {
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M6 9.5l6 6 6-6');
       chevron.append(path);
-      loginButton.append(chevron);
+      loginButton.replaceChildren(createToolIcon(NAV_TOOL_ICONS.account), label, chevron);
+      loginButton.setAttribute('aria-label', `${greeting}, account menu`);
     } else {
       dropdownWrapper.classList.remove('nav-authenticated');
       authDropDownMenuList.style.display = 'none';
       authDropinContainer.style.display = 'block';
-      loginButton.innerHTML = `
-      <svg
-          width="25"
-          height="25"
-          viewBox="0 0 24 24"
-          aria-label="My Account"
-          >
-          <g fill="none" stroke="#000000" stroke-width="1.5">
-          <circle cx="12" cy="6" r="4"></circle>
-          <path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"></path></g></svg>
-        `;
+      loginButton.replaceChildren(createToolIcon(NAV_TOOL_ICONS.account));
+      loginButton.setAttribute('aria-label', 'My Account');
     }
   };
 

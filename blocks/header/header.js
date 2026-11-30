@@ -9,6 +9,7 @@ import { fetchPlaceholders, getProductLink, rootLink } from '../../scripts/comme
 
 import renderAuthCombine from './renderAuthCombine.js';
 import { renderAuthDropdown } from './renderAuthDropdown.js';
+import { createToolIcon, NAV_TOOL_ICONS } from './navToolIcon.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -31,21 +32,6 @@ function clearWishlistStorage({ data, idCookie }) {
   localStorage.removeItem(data);
   sessionStorage.removeItem(data);
   document.cookie = `${idCookie}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
-}
-
-function createToolIcon(paths) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.8');
-  svg.setAttribute('aria-hidden', 'true');
-  paths.forEach((value) => {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', value);
-    svg.append(path);
-  });
-  return svg;
 }
 
 const overlay = document.createElement('div');
@@ -273,9 +259,7 @@ export default async function decorate(block) {
   const savedLabel = document.createElement('span');
   savedLabel.className = 'nav-tool-label';
   savedLabel.textContent = 'Saved';
-  wishlistButton.append(createToolIcon([
-    'M12 20s-7-4.35-7-9a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 4.65-7 9-7 9z',
-  ]), savedLabel);
+  wishlistButton.append(createToolIcon(NAV_TOOL_ICONS.wishlist), savedLabel);
   wishlistButton.setAttribute('aria-label', 'Saved events');
   const updateWishlistCount = (data) => {
     const count = data?.items_count || 0;
@@ -328,10 +312,7 @@ export default async function decorate(block) {
   const cartLabel = document.createElement('span');
   cartLabel.className = 'nav-tool-label';
   cartLabel.textContent = 'Cart';
-  cartButton.append(createToolIcon([
-    'M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z',
-    'M9 8V6.2A3 3 0 0 1 15 6.2V8',
-  ]), cartLabel);
+  cartButton.append(createToolIcon(NAV_TOOL_ICONS.cart), cartLabel);
 
   if (excludeMiniCartFromPaths.includes(window.location.pathname)) {
     cartButton.style.display = 'none';
@@ -421,7 +402,7 @@ export default async function decorate(block) {
   /** Search */
   const searchFragment = document.createRange().createContextualFragment(`
   <div class="search-wrapper nav-tools-wrapper">
-    <button type="button" class="nav-search-button">Search</button>
+    <button type="button" class="nav-search-button" aria-label="Search"></button>
     <div class="nav-search-input nav-search-panel nav-tools-panel">
       <form id="search-bar-form"></form>
       <div class="search-bar-result" style="display: none;"></div>
@@ -435,6 +416,7 @@ export default async function decorate(block) {
   const searchButton = navTools.querySelector('.nav-search-button');
   const searchForm = searchPanel.querySelector('#search-bar-form');
   const searchResult = searchPanel.querySelector('.search-bar-result');
+  searchButton.append(createToolIcon(NAV_TOOL_ICONS.search));
 
   async function toggleSearch(state) {
     const pageSize = 4;

@@ -20,7 +20,7 @@ header nav {
   box-sizing: border-box;
   display: grid;
   grid-template:
-    'hamburger brand tools wrapperPopUpButton' var(--nav-height) 'sections sections sections ...' 1fr / auto 1fr auto auto;
+    'hamburger brand tools' var(--nav-height) 'sections sections sections' 1fr / auto 1fr auto;
   align-items: center;
   gap: 0 16px;
   margin: auto;
@@ -50,6 +50,13 @@ header nav[aria-expanded='true'] {
   header nav[aria-expanded='true'] {
     min-height: 0;
     overflow: visible;
+  }
+}
+
+/* narrow desktop: tighten spacing so the tool icons never get pushed off screen */
+@media (min-width: 900px) and (max-width: 1199px) {
+  header nav {
+    column-gap: 24px;
   }
 }
 
@@ -214,7 +221,8 @@ header nav .nav-sections .nav-drop:focus-visible {
   outline-offset: 3px;
 }
 
-header nav .nav-sections .default-content-wrapper > ul > li > :is(p, a) {
+header nav .nav-sections .default-content-wrapper > ul > li > :is(p, a),
+header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li > :is(p, a) {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -225,7 +233,8 @@ header nav .nav-sections .default-content-wrapper > ul > li > :is(p, a) {
   letter-spacing: normal;
 }
 
-header nav .nav-sections .default-content-wrapper > ul > li > p > a {
+header nav .nav-sections .default-content-wrapper > ul > li > p > a,
+header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li > p > a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -235,12 +244,14 @@ header nav .nav-sections .default-content-wrapper > ul > li > p > a {
   text-decoration: none;
 }
 
-header nav .nav-sections .default-content-wrapper > ul > li.nav-current > :is(p, a) {
+header nav .nav-sections .default-content-wrapper > ul > li.nav-current > :is(p, a),
+header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li.nav-current > :is(p, a) {
   border-bottom-color: var(--color-brand-700);
   font-weight: 700;
 }
 
-header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
+header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a),
+header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li:hover > :is(p, a) {
   color: var(--color-brand-500);
 }
 
@@ -259,17 +270,20 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     align-self: center;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > :is(p, a) {
+  header nav .nav-sections .default-content-wrapper > ul > li > :is(p, a),
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li > :is(p, a) {
     min-height: var(--nav-height);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li,
+  header nav .nav-sections .default-content-wrapper > ul > li,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li,
   header nav .nav-sections .nav-drop {
     border-radius: 4px;
     padding: 0 var(--spacing-small);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li a {
+  header nav .nav-sections .default-content-wrapper > ul > li a,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li a {
     text-decoration: none;
   }
 
@@ -279,7 +293,8 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     margin: 0;
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li ul {
+  header nav .nav-sections .default-content-wrapper > ul > li ul,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li ul {
     display: none;
     position: relative;
   }
@@ -290,11 +305,13 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     min-height: calc(var(--desktop-panel-min-height) - 2 * var(--spacing-xbig));
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li {
+  header nav .nav-sections .default-content-wrapper > ul > li,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li {
     flex: 0 1 auto;
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li[aria-expanded='true'] .submenu-wrapper {
+  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] .submenu-wrapper,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li[aria-expanded='true'] .submenu-wrapper {
     background-color: var(--color-neutral-50);
     box-sizing: border-box;
     left: 0;
@@ -306,7 +323,8 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     width: 100%;
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li .submenu-header {
+  header nav .nav-sections .default-content-wrapper > ul > li .submenu-header,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li .submenu-header {
     display: none;
   }
 
@@ -316,14 +334,16 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     font: var(--type-body-1-emphasized-font);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li[aria-expanded='true'] ul {
+  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] ul,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li[aria-expanded='true'] ul {
     display: flex;
     margin: 0 auto;
     overflow-x: auto;
     width: var(--desktop-large-panel-width);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li ul::before {
+  header nav .nav-sections .default-content-wrapper > ul > li ul::before,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li ul::before {
     content: '';
     position: absolute;
     top: -8px;
@@ -335,14 +355,28 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > :is(p, a) {
     border-bottom: 8px solid var(--color-neutral-500);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li ul>li {
+  header nav .nav-sections .default-content-wrapper > ul > li ul>li,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li ul>li {
     min-width: var(--desktop-item-panel-min-width);
     max-width: var(--desktop-item-panel-max-width);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li:hover,
+  header nav .nav-sections .default-content-wrapper > ul > li:hover,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li:hover,
   header nav .nav-sections .nav-drop[aria-expanded='true'] {
     background-color: transparent;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  header nav .nav-sections .default-content-wrapper > ul,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul {
+    gap: 8px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li,
+  header nav .nav-sections .default-content-wrapper .prosemirror-editor ul > li {
+    padding: 0 8px;
   }
 }
 
@@ -363,77 +397,110 @@ header nav .nav-tools-panel--show {
   display: block;
 }
 
+/*
+ * Tool row spacing: buttons sit edge to edge (gap 0) and each carries the same
+ * inline padding, so icon-to-icon and label-to-icon spacing is identical (2 x padding).
+ * The negative end margin cancels the last button's padding so its icon lines up
+ * with the nav content edge, like the brand on the left.
+ */
 header nav .nav-tools {
+  --nav-tool-pad: 12px;
+
   grid-area: tools;
   display: flex;
+  flex-shrink: 0;
   height: 100%;
-  gap: var(--spacing-small);
+  gap: 0;
+  margin-right: calc(-1 * var(--nav-tool-pad));
   align-items: center;
   background: var(--background-color);
   z-index: 3;
 }
 
-header nav .nav-tools-wrapper>button {
-  color: var(--color-brand-700);
-  background: transparent;
-  padding: 10px;
-  border: unset;
-  cursor: pointer;
-  height: 40px;
-  width: 40px;
-}
-
-header nav .nav-tools :is(button.nav-cart-button, button.nav-wishlist-button) {
+/* shared tool buttons: saved, cart, search, account */
+header nav .nav-tools .nav-tools-wrapper > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   position: relative;
+  box-sizing: border-box;
   width: auto;
-  min-width: 40px;
+  min-width: calc(20px + 2 * var(--nav-tool-pad));
   height: 44px;
-  padding: 0;
+  margin: 0;
+  padding: 0 var(--nav-tool-pad);
+  border: 0;
   background: transparent;
   color: #4a4a4a;
   font: inherit;
   font-size: 15px;
   font-weight: 400;
+  line-height: 1;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-header nav .nav-tools :is(.nav-cart-button, .nav-wishlist-button) svg {
-  flex: 0 0 19px;
-  width: 19px;
-  height: 19px;
+header nav .nav-tools .nav-tool-icon {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
 }
 
-header nav .nav-tools :is(.nav-cart-button, .nav-wishlist-button):hover {
+header nav .nav-tools .nav-tools-wrapper > button:hover {
   color: var(--color-brand-600);
 }
 
-header nav .nav-tools :is(.nav-cart-button, .nav-wishlist-button):focus-visible {
+header nav .nav-tools .nav-tools-wrapper > button:focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 
-@media (min-width: 1024px) {
-  header nav .nav-tools {
-    gap: 24px;
-  }
-}
-
-@media (max-width: 1023px) {
-  header nav .nav-tool-label {
+/* text labels ("Saved", "Cart (n)") only where there is room for them */
+@media (max-width: 1199px) {
+  header nav .nav-tool-label,
+  header nav .nav-account-chevron {
     display: none;
   }
 }
 
-header nav .nav-tools button.nav-search-button {
-  font-size: 0;
-  background-image: url('../../icons/search.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 19px 19px;
+/* small phones: slightly tighter buttons so all four icons fit */
+@media (max-width: 599px) {
+  header nav {
+    column-gap: 12px;
+  }
+
+  header nav .nav-tools {
+    --nav-tool-pad: 10px;
+  }
+}
+
+/* very small phones (< 375px): smaller brand and tighter buttons */
+@media (max-width: 374px) {
+  header nav {
+    column-gap: 8px;
+  }
+
+  header nav .nav-brand {
+    min-width: 96px;
+  }
+
+  header nav .nav-brand img {
+    width: 96px;
+  }
+
+  header nav .nav-tools {
+    --nav-tool-pad: 8px;
+  }
+}
+
+/* open mobile menu: tools sit in the bottom bar, no edge alignment needed */
+@media (max-width: 899px) {
+  header nav[aria-expanded='true'] .nav-tools {
+    margin-right: 0;
+  }
 }
 
 header .nav-search-panel {
@@ -556,15 +623,6 @@ header .nav-search-input .search_autocomplete .popover-container {
 .dropdown-wrapper.nav-tools-wrapper .nav-dropdown-button {
   font: var(--type-body-1-default-font) !important;
   letter-spacing: var(--type-body-1-default-letter-spacing) !important;
-  background-color: transparent;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: auto;
-  min-width: 40px;
 }
 
 .dropdown-wrapper.nav-tools-wrapper .nav-auth-menu-panel {
